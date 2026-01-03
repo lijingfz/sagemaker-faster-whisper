@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+
+# 重要：大模型 + GPU，一般建议 workers=1，避免多进程重复占用显存
+exec gunicorn \
+  --bind 0.0.0.0:${PORT:-8080} \
+  --workers 1 \
+  --threads 4 \
+  --timeout 0 \
+  --graceful-timeout 30 \
+  app:app
